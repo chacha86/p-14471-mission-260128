@@ -10,7 +10,7 @@ public class WiseList {
     // init
     public WiseList() {
         this.lists = new ArrayList<>();
-        this.lastId = 0L;
+        this.lastId = 1L;
     }
 
     // 명언 추가 - id update (unique)

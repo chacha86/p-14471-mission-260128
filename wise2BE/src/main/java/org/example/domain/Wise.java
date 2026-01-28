@@ -39,7 +39,7 @@ public class Wise {
         return id + " / " + author + " / " + content;
     }
 
-    // 9단계: 위와 동일한 방법으로 Json 형태의 메서드 추가
+    // 9단계: 위와 동일한 방법으로 Json 형태의 메서드 추가 - 파일 저장시
     public String toJson() {
         return "{\"id\": " + id + ", \"author\": \"" + author + "\", \"content\": \"" + content + "\"}";
     }

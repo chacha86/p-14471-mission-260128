@@ -7,12 +7,12 @@ import java.util.List;
 
 public class Wise2Program {
     private final Reader.FastReader scan;
-    private final WiseList wiseList;
+    // private final WiseList wiseList; - 더이상 객체 참조 x
     private final FileProgram fileProgram;
 
     public Wise2Program(Reader.FastReader scan) {
         this.scan = scan;
-        this.wiseList = new WiseList();
+        // this.wiseList = new WiseList();
         this.fileProgram = new FileProgram();
     }
 
@@ -28,8 +28,8 @@ public class Wise2Program {
         System.out.println("작가: ");
         String author = scan.nextLine();
 
-        Long id = wiseList.addWise(content, author).getId();
-        fileProgram.createWiseFile(id, author, content);
+        Long id = fileProgram.createWiseFile(author, content);
+        // fileProgram.createWiseFile(author, content);
 
         System.out.println(id + "번 명언이 등록되었습니다.");
     }
@@ -39,9 +39,10 @@ public class Wise2Program {
         System.out.println("번호 / 작가 / 명언");
         System.out.println("---------------------");
 
-        List<Wise> allWise = wiseList.getWiseList();
+        List<Wise> allWise = fileProgram.findAllWises();
 
         // 역순으로 출력합니다.
+        // TroubleShooting -> 현재 명언이 null로 나오게 됨.
         for (int i = allWise.size() - 1; i >= 0; i--) {
             Wise wise = allWise.get(i);
             System.out.println(wise.toString());
@@ -52,8 +53,7 @@ public class Wise2Program {
     public void deleteWise(Request request) {
         Long id = request.getParam("id");
 
-        if (wiseList.deleteWise(id)) {
-            fileProgram.deleteWiseFile(id);
+        if (fileProgram.deleteWiseFile(id)) {
             System.out.println(id + "번 명언이 삭제되었습니다.");
         } else {
             System.out.println(id + "번 명언은 존재하지 않습니다.");
@@ -68,7 +68,9 @@ public class Wise2Program {
     public void modifyWise(Request request) {
         Long id = request.getParam("id");
 
-        Wise modifyWise = wiseList.findWiseById(id);
+        Wise modifyWise = fileProgram.findById(id);
+
+        // Wise modifyWise = wiseList.findWiseById(id);
 
         if (modifyWise == null) {
             System.out.println(id + "번 명언은 존재하지 않습니다.");
@@ -83,7 +85,7 @@ public class Wise2Program {
         System.out.println("작가 : ");
         String newAuthor = scan.nextLine();
 
-        wiseList.modifyWise(id, newContent, newAuthor);
+        // wiseList.modifyWise(id, newContent, newAuthor);
         fileProgram.updateWiseFile(id, newAuthor, newContent);
     }
 }
