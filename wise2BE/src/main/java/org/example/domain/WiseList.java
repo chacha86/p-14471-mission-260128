@@ -58,4 +58,9 @@ public class WiseList {
         wiseToModify.setContent(newContent);
         wiseToModify.setAuthor(newAuthor);
     }
+
+    // 마지막 id 가졍기
+    public Long getCurrentLastId() {
+        return lastId;
+    }
 }
