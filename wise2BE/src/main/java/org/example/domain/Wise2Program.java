@@ -88,4 +88,12 @@ public class Wise2Program {
         // wiseList.modifyWise(id, newContent, newAuthor);
         fileProgram.updateWiseFile(id, newAuthor, newContent);
     }
+
+    // 빌드 명령어
+    // data.json 파일의 내용을 갱신해야 합니다.
+    // [file1, file3, file2,...] 형태로 (Json) 양식으로 만들어야 함.
+    public void build() {
+        fileProgram.buildWiseDataFile();
+        System.out.println("data.json 파일이 갱신되었습니다.");
+    }
 }

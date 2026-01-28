@@ -97,6 +97,33 @@ public class FileProgram {
         writeFile(filePath, wise.toJson());
     }
 
+    // 파일 내용을 그대로 json 파일로 저장합니다.
+    public void buildWiseDataFile() {
+        // 10단계 - 있는 함수를 붙여서 쓰겠습니다.
+        List<Wise> wises = findAllWises();
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+
+        for (int i = 0; i < wises.size(); i++) {
+            Wise wise = wises.get(i);
+            sb.append(wise.toJson());
+            if (i < wises.size() - 1) {
+                sb.append(", \n");
+            }
+        }
+
+        sb.append("]");
+
+        writeFile("db/data.json", sb.toString());
+
+    }
+
+
+
+    /*** 구분선 입니다. ***/
+    /*** PRIVATE METHODS (CAN NOT USE IN PUBLIC) ***/
+
     // lastId를 갱신합니다.
     private void saveLastId(Long lastId) {
         writeFile(LAST_ID_FILE, String.valueOf(lastId));

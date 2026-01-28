@@ -30,6 +30,7 @@ public class WiseApp {
                 case "목록" -> wiseProgram.getAllWise();
                 case "삭제" -> wiseProgram.deleteWise(request);
                 case "수정" -> wiseProgram.modifyWise(request);
+                case "빌드" -> wiseProgram.build();
                 default -> {
                     System.out.println("존재하지 않는 명령어입니다.");
                     // return; - 테스트 시 명령어 잘못 써도 계속 명령어 쓸 수 있도록 수정
