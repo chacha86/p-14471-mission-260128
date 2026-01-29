@@ -49,14 +49,59 @@ public class Main {
 
 				System.out.println(sayingId + "번 명언이 등록되었습니다.");
 
+			} else if (cmd.equals("목록")) {
+				System.out.println("번호 / 작가 / 명언");
+				System.out.println("----------------------");
+
+				// 파일 순회 조회
+				for (int id = sayingId; id >= 1; id--) {
+					Path path = baseDir.resolve(id + ".json");
+
+					if (!Files.exists(path))
+						continue; // 삭제된 id 스킵
+
+					String content = Files.readString(path);
+					WiseSaying ws = fromJson(content); // 객체화
+
+					System.out.println(ws.sayingId + " / " + ws.author + " / " + ws.saying);
+				}
+
 			}
 		}
 	}
+
 	static String toJson(WiseSaying ws) {
 		return "{\n" +
 			"  \"id\": " + ws.sayingId + ",\n" +
 			"  \"content\": \"" + ws.saying + "\",\n" +
 			"  \"author\": \"" + ws.author + "\"\n" +
 			"}";
+	}
+
+	static WiseSaying fromJson(String json) {
+		json = json.trim();
+
+		json = json.substring(1, json.length() - 1); // { } 제거
+		String[] lines = json.split(",\n"); // 필드별 분리
+
+		int id = 0;
+		String content = "";
+		String author = "";
+
+		for (String line : lines) {
+			line = line.trim();
+
+			if (line.startsWith("\"id\"")) {
+				id = Integer.parseInt(line.split(":")[1].trim());
+			} else if (line.startsWith("\"content\"")) {
+				content = line.split(":")[1].trim()
+					.replace("\"", ""); // 문자열의 \" 지우기
+			} else if (line.startsWith("\"author\"")) {
+				author = line.split(":")[1].trim()
+					.replace("\"", "");
+			}
+		}
+
+		return new WiseSaying(id, content, author);
 	}
 }
