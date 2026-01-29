@@ -77,6 +77,29 @@ public class Main {
 					System.out.println(deletedId + "번 명언이 삭제되었습니다.");
 				}
 
+			} else if (cmd.startsWith("수정?id=")) {
+				int modifiedId = Integer.parseInt(cmd.substring("수정?id=".length()));
+
+				Path modifiedPath = baseDir.resolve(modifiedId + ".json");
+
+				if (!Files.exists(modifiedPath)) {
+					System.out.println(modifiedId + "번 명언은 존재하지 않습니다.");
+				} else {
+					String content = Files.readString(modifiedPath);
+					WiseSaying ws = fromJson(content); // 객체화
+
+					// 입력
+					System.out.println("명언(기존) : " + ws.saying);
+					System.out.print("명언 : ");
+					ws.saying = sc.nextLine();
+
+					System.out.println("작가(기존) : " + ws.author);
+					System.out.print("작가 : ");
+					ws.author = sc.nextLine();
+
+					Files.writeString(modifiedPath, toJson(ws));
+				}
+
 			}
 		}
 	}
