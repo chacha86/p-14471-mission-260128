@@ -66,6 +66,17 @@ public class Main {
 					System.out.println(ws.sayingId + " / " + ws.author + " / " + ws.saying);
 				}
 
+			} else if (cmd.startsWith("삭제?id=")) {
+				int deletedId = Integer.parseInt(cmd.substring("삭제?id=".length()));
+
+				Path deletedPath = baseDir.resolve(deletedId + ".json");
+				if (!Files.exists(deletedPath)) {
+					System.out.println(deletedId + "번 명언은 존재하지 않습니다.");
+				} else {
+					Files.deleteIfExists(deletedPath);
+					System.out.println(deletedId + "번 명언이 삭제되었습니다.");
+				}
+
 			}
 		}
 	}
