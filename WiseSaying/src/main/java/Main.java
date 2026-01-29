@@ -100,6 +100,39 @@ public class Main {
 					Files.writeString(modifiedPath, toJson(ws));
 				}
 
+			} else if (cmd.equals("빌드")) {
+				// data.json 파일 생성
+				Path dataJsonPath = Paths.get("data.json"); // 경로
+
+				StringBuilder sb = new StringBuilder();
+				sb.append("[\n");
+
+				boolean first = true;
+
+				for (int id = 1; id <= sayingId; id++) {
+					Path path = baseDir.resolve(id + ".json");
+
+					if (!Files.exists(path))
+						continue; // 삭제된 id 스킵
+
+					String content = Files.readString(path).trim(); // 파일 불러오기
+					String indented = content
+						.replace("\r\n", "\n  ")
+						.replace("\n", "\n  ");
+
+					if (!first) {
+						sb.append(",\n");
+					}
+					sb.append("  ").append(indented);
+					first = false;
+				}
+				sb.append("\n]");
+
+				Files.writeString(dataJsonPath, sb.toString());
+				System.out.println("data.json 파일의 내용이 갱신되었습니다.");
+
+			} else {
+				System.out.println("존재하지 않는 명령어입니다.");
 			}
 		}
 	}
