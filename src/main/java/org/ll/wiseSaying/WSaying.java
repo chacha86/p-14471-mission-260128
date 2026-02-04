@@ -1,10 +1,15 @@
-package org.example;
+package org.ll.wiseSaying;
 
 public class WSaying {
     private int id;
     private String  author;
     private String content;
 
+    public WSaying(int id,String author,String content){
+        this.id=id;
+        this.content=content;
+        this.author=author;
+    }
     public int getId() {
         return id;
     }
@@ -25,7 +30,13 @@ public class WSaying {
         this.content = content;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public String toJson() {
+        return "{"
+                + "\"id\":" + id + ","
+                + "\"content\":\"" + content + "\","
+                + "\"author\":\"" + author + "\""
+                + "}\n";
     }
+
+
 }

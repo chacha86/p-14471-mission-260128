@@ -1,26 +1,29 @@
-package org.example;
+package org.ll.wiseSaying;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
 public class WSayingManager {
 
     ArrayList<WSaying> wSayingList=new ArrayList<WSaying>();
-    private int wsCounter;
+    private int wsCounter=0;
 
-    WSayingManager(){
-        this.wsCounter=0;
+
+    //생성자: 파일에서 구조체 로드
+    public WSayingManager(ArrayList<WSaying> wSayingList) throws FileNotFoundException
+    {
+        this.wSayingList=wSayingList;
     }
-    //등록
-    void create(String author, String content){
-        WSaying ws=new WSaying();
 
-        ws.setAuthor(author);
-        ws.setId(++wsCounter);
-        ws.setContent(content);
+    //등록
+    WSaying create(String author, String content){
+        WSaying ws=new WSaying(++wsCounter,author,content);
 
         wSayingList.add(ws);
+        return ws;
     }
     //조회
+
     ArrayList<WSaying> read(){
         return wSayingList;
     }
@@ -32,22 +35,23 @@ public class WSayingManager {
     }
 
     //삭제
-    void delete(WSaying wsaying){
-        wSayingList.remove(wsaying);
+    void delete(WSaying wSaying){
+        wSayingList.remove(wSaying);
     }
-    //빌드
 
     //탐색 및 유효성  검사
     WSaying searchById(int num){
         WSaying wsaying=wSayingList.stream().filter(w->w.getId()==num).findFirst().orElse(null);
 
-        if(wsaying!=null){
-            return wsaying;
-        }
-        else return null;
+        return wsaying;
     }
 
     int getWsCounter(){
         return wsCounter;
     }
+
+    void setWsCounter(int lastId){
+        this.wsCounter=lastId;
+    }
 }
+

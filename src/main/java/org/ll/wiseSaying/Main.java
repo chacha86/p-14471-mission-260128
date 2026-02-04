@@ -1,4 +1,4 @@
-package org.example;
+package org.ll.wiseSaying;
 
 import java.io.FileNotFoundException;
 

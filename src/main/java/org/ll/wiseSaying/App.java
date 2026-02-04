@@ -1,19 +1,30 @@
-package org.example;
+package org.ll.wiseSaying;
 
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
+import java.io.IOException;
 import java.util.Scanner;
 
 
 public class App {
-    private WSayingManager wsManager=new WSayingManager();
+
     private Scanner sc = new Scanner(System.in);
-    private String command;
-    private FileInputStream fileInputStream = new FileInputStream("db/wiseSaying/lastId.txt");
+
     private String[] parseCommand;
 
+    private final WSayingRepository wSayingRepository=new WSayingRepository();
+
+    private final WSayingManager wsManager;
+
+    private final SystemController systemController=new SystemController();
+
     public App() throws FileNotFoundException {
+        try {
+            wsManager=new WSayingManager(wSayingRepository.loadAll());
+            wsManager.setWsCounter(wSayingRepository.loadLastId());
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void run(){
@@ -21,7 +32,7 @@ public class App {
 
         do {
             System.out.print("명령)");
-            command = sc.nextLine();
+            String command = sc.nextLine();
 
             //코드 파싱
             parseCommand = parseCommand(command);
@@ -31,9 +42,10 @@ public class App {
                 case "목록" -> actionRead();
                 case "수정" -> actionModify();
                 case "삭제" -> actionDelete();
-                case "빌드" -> {continue;
-                }
+                case "빌드" -> actionBuild();
+
                 case "종료" -> {
+                    actionExit();
                     return;
                 }
                 default -> {
@@ -61,10 +73,12 @@ public class App {
         System.out.print("작가 : ");
         String author=sc.nextLine();
 
-        wsManager.create(author,content);
+        // ws객체 추가후 로드
+        // lastid파일도 갱신
+        wSayingRepository.saveOne(wsManager.create(author,content));
+        wSayingRepository.setLastId(wsManager.getWsCounter());
 
         System.out.printf("%d번 명언이 등록되었습니다.\n", wsManager.getWsCounter());
-
     }
 
     void actionRead(){
@@ -100,6 +114,7 @@ public class App {
         newAuthor= sc.nextLine();
 
         //명언 객체 수정
+        wSayingRepository.saveOne(ws);
         wsManager.modify(ws, newAuthor,newContent);
 
         System.out.printf("%d번 명언이 수정되었습니다.\n",ws.getId());
@@ -114,6 +129,7 @@ public class App {
         WSaying ws=wsManager.searchById(Integer.parseInt(parseCommand[2]));
         if(ws!=null){
             wsManager.delete(ws);
+            wSayingRepository.deleteOne(parseCommand[2]);
         }
         else{
             System.out.printf("id %s 번은 존재하지 않습니다\n",parseCommand[2]);
@@ -121,4 +137,21 @@ public class App {
         }
 
     }
+
+    void actionBuild(){
+        try{
+            wSayingRepository.buildAll(wsManager);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        System.out.println("빌드가 완료되었습니다.");
+    }
+
+    void actionExit(){
+        wSayingRepository.setLastId(wsManager.getWsCounter());
+        systemController.exit();
+
+    }
+
+
 }
