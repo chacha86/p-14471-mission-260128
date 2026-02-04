@@ -33,8 +33,9 @@ public class WiseController {
     public void wiseList() {
         List<WiseSaying> wiseSayings = service.findAll();
 
-        System.out.println("번호 / 작가 / 명언");
-        System.out.println("=====================");
+        System.out.println("번호 / 작가 / 명언 / 작성일 / 수정일");
+        System.out.println("======================================");
+
 
         for (int i = wiseSayings.size() - 1; i >= 0; i--) {
             System.out.println(wiseSayings.get(i).toString());

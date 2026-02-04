@@ -5,6 +5,8 @@ import com.ll.wiseSaying.entity.WiseSaying;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -18,10 +20,19 @@ public class WiseRepository {
 
     public WiseSaying save(WiseSaying wiseSaying) {
 
+
         if(wiseSaying.getId()==0){
             wiseSaying.setId(++lastid);
             wiseSayings.add(wiseSaying);
+            wiseSaying.setCreateDate(LocalDateTime.now());
+
+            updateIdToFile(lastid);
         }
+        wiseSaying.setModifyDate(LocalDateTime.now());
+
+        String fileContent = wiseSaying.toJson();
+        saveToFIle(wiseSaying.getId(), fileContent);
+
         return wiseSaying;
     }
 
@@ -86,11 +97,19 @@ public class WiseRepository {
     }
 
     private WiseSaying jsonToWiseSaying(String json) {
-        int id = Integer.parseInt(extractValue(json, "\"id\":(\\d+)"));
+        int id = Integer.parseInt(extractValue(json, "\"id\"\\s*:\\s*(\\d+)"));
         String content = extractValue(json, "\"content\"\\s*:\\s*\"([^\"]*)\"");
         String author = extractValue(json, "\"author\"\\s*:\\s*\"([^\"]*)\"");
+        // 날짜 정규식 추가 (yyyy-MM-dd HH:mm:ss 형식 대응)
+        String createDateStr = extractValue(json, "\"createDate\"\\s*:\\s*\"([^\"]*)\"");
+        String modifyDateStr = extractValue(json, "\"modifyDate\"\\s*:\\s*\"([^\"]*)\"");
 
-        return new WiseSaying(id, content, author);
+        // 문자열을 LocalDateTime으로 변환
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        LocalDateTime createDate = LocalDateTime.parse(createDateStr, formatter);
+        LocalDateTime modifyDate = LocalDateTime.parse(modifyDateStr, formatter);
+
+        return new WiseSaying(id, content, author, createDate, modifyDate);
     }
 
     private String extractValue(String json, String regex) {
