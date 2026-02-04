@@ -1,8 +1,11 @@
-package com.ll.wiseSaying;
+package com.ll.wiseSaying.controller;
+
+import com.ll.Rq;
+import com.ll.wiseSaying.entity.WiseSaying;
+import com.ll.wiseSaying.service.WiseService;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class WiseController {
@@ -20,7 +23,7 @@ public class WiseController {
         System.out.print("작가 : ");
         String author = br.readLine();
 
-        int id = service.write(content, author);
+        int id = service.write(content, author).getId();
 
         System.out.println(id + "번 명언이 등록되었습니다.");
 
@@ -38,7 +41,13 @@ public class WiseController {
         }
     }
 
-    public void wiseModify(int id) throws IOException {
+    public void wiseModify(Rq rq) throws IOException {
+        int id = rq.getIntParam("id", -1);
+
+        if (id == -1) {
+            System.out.println("id를 제대로 입력해주세요");
+            return;
+        }
         WiseSaying wiseSaying = service.findById(id);
 
         if (wiseSaying == null) {
@@ -53,10 +62,16 @@ public class WiseController {
         System.out.print("작가 : ");
         String author = br.readLine();
 
-        service.update(id, content, author);
+        service.update(wiseSaying, content, author);
     }
 
-    public void wiseDelete(int id) {
+    public void wiseDelete(Rq rq) {
+        int id = rq.getIntParam("id", -1);
+        if (id == -1) {
+            System.out.println("id를 제대로 입력해주세요");
+            return;
+        }
+
         WiseSaying wiseSaying = service.findById(id);
 
         if (wiseSaying == null) {

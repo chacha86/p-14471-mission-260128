@@ -1,8 +1,9 @@
-package com.ll.wiseSaying;
+package com.ll.wiseSaying.repository;
+
+import com.ll.wiseSaying.entity.WiseSaying;
 
 import java.io.*;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,13 +16,13 @@ public class WiseRepository {
     private String path = "db/wiseSaying";
     private String idFileName = "lastId.txt";
 
-    public int save(String content, String author) {
-        WiseSaying wiseSaying = new WiseSaying(++this.lastid, content, author);
-        wiseSayings.add(wiseSaying);
-        String fileContent = wiseSaying.toJson();
-        saveToFIle(lastid, fileContent);
-        updateIdToFile(lastid);
-        return lastid;
+    public WiseSaying save(WiseSaying wiseSaying) {
+
+        if(wiseSaying.getId()==0){
+            wiseSaying.setId(++lastid);
+            wiseSayings.add(wiseSaying);
+        }
+        return wiseSaying;
     }
 
     private void updateIdToFile(int id) {
@@ -118,15 +119,15 @@ public class WiseRepository {
         return null;
     }
 
-    public void update(int id, String content, String author) {
-        WiseSaying wiseSaying = findById(id);
-        if (wiseSaying != null) {
-            wiseSaying.setAuthor(author);
-            wiseSaying.setContent(content);
-            String fileContent = wiseSaying.toJson();
-            saveToFIle(id, fileContent);
-        }
-    }
+//    public void update(int id, String content, String author) {
+//        WiseSaying wiseSaying = findById(id);
+//        if (wiseSaying != null) {
+//            wiseSaying.setAuthor(author);
+//            wiseSaying.setContent(content);
+//            String fileContent = wiseSaying.toJson();
+//            saveToFIle(id, fileContent);
+//        }
+//    }
 
     public void delete(int id) {
         WiseSaying wiseSaying = findById(id);

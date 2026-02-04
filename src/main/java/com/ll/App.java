@@ -1,4 +1,7 @@
-package com.ll.wiseSaying;
+package com.ll;
+
+import com.ll.wiseSaying.controller.WiseController;
+import com.ll.system.controller.SystemController;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -8,6 +11,7 @@ public class App {
 
     BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
     WiseController controller = new WiseController(br);
+    SystemController systemController = new SystemController();
 
     public void run() throws IOException {
 
@@ -20,21 +24,17 @@ public class App {
 
             String input = br.readLine();
 
-            String[] inputBit = input.split("\\?", 2);
-            String action = inputBit[0];
-            int id = 0;
-            if (inputBit.length > 1) {
-                id = Integer.parseInt(inputBit[1].replace("id=", ""));
-            }
+            Rq rq = new Rq(input);
 
-            switch (action) {
+            switch (rq.getAction()) {
                 case "종료" -> {
+                    systemController.exit();
                     return;
                 }
                 case "등록" -> controller.wiseWrite();
                 case "목록" -> controller.wiseList();
-                case "수정" -> controller.wiseModify(id);
-                case "삭제" -> controller.wiseDelete(id);
+                case "수정" -> controller.wiseModify(rq);
+                case "삭제" -> controller.wiseDelete(rq);
                 case "빌드" -> controller.wiseBulid();
                 default -> {
                 }
