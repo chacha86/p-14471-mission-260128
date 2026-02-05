@@ -1,5 +1,7 @@
 package com.ll;
 
+import com.ll.global.AppContext;
+import com.ll.global.Rq;
 import com.ll.wiseSaying.controller.WiseController;
 import com.ll.system.controller.SystemController;
 
@@ -10,8 +12,8 @@ import java.io.InputStreamReader;
 public class App {
 
     BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-    WiseController controller = new WiseController(br);
-    SystemController systemController = new SystemController();
+    WiseController controller = AppContext.wiseController;
+    SystemController systemController = AppContext.systemController;
 
     public void run() throws IOException {
 

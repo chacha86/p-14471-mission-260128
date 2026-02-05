@@ -1,5 +1,6 @@
 package com.ll.wiseSaying.service;
 
+import com.ll.global.AppContext;
 import com.ll.wiseSaying.entity.WiseSaying;
 import com.ll.wiseSaying.repository.WiseRepository;
 
@@ -7,7 +8,7 @@ import java.util.List;
 
 public class WiseService {
 
-    WiseRepository repository = new WiseRepository();
+    WiseRepository repository = AppContext.wiseRepository;
 
     public WiseSaying write(String content, String author) {
         WiseSaying wiseSaying = new WiseSaying(0, content, author);

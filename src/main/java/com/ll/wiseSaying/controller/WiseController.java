@@ -1,21 +1,19 @@
 package com.ll.wiseSaying.controller;
 
-import com.ll.Rq;
+import com.ll.global.AppContext;
+import com.ll.global.Rq;
 import com.ll.wiseSaying.entity.WiseSaying;
 import com.ll.wiseSaying.service.WiseService;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.List;
 
 public class WiseController {
-    private BufferedReader br;
+    BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 
-    WiseService service = new WiseService();
-
-    public WiseController(BufferedReader br) {
-        this.br = br;
-    }
+    WiseService service = AppContext.wiseService;
 
     public void wiseWrite() throws IOException {
         System.out.print("명언 : ");
