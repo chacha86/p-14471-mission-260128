@@ -25,6 +25,7 @@ public class WiseSayingController {
 
         System.out.println("번호 / 작가 / 명언");
         System.out.println("----------------------");
+
         // 역순 출력
         for (int i = savedList.size() - 1; i >= 0; i--) {
             WiseSaying ws = savedList.get(i);
