@@ -66,4 +66,10 @@ public class WiseSayingController {
 
         wiseSayingService.modify(modifyId, newContent, newAuthor);
     }
+
+    // 빌드
+    public void actionBuild() {
+        wiseSayingService.build();
+        System.out.println("data.json 파일의 내용이 갱신되었습니다.");
+    }
 }

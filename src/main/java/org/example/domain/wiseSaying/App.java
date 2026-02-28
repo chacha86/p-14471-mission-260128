@@ -43,6 +43,12 @@ public class App {
                 int modifyId = Integer.parseInt(cmd.substring("수정?id=".length()));
                 wiseSayingController.actionModify(modifyId, sc);
             }
+
+            // 빌드
+            else if (cmd.equals("빌드")) {
+                wiseSayingController.actionBuild();
+            }
+
         }
     }
 }

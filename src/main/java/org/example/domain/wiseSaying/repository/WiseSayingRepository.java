@@ -44,6 +44,7 @@ public class WiseSayingRepository {
     }
 
     // json -> 메모리 로딩
+    // data.json 파일 제외한 json 파일을 로딩해야 함.
     public void loadJsonData() {
         list.clear();
 
@@ -53,6 +54,7 @@ public class WiseSayingRepository {
 
         for (String fileName : fileNames) {
             if (fileName.equals("lastId.txt")) continue;
+            if (fileName.equals("data.json")) continue;
 
             String jsonPath = DIR_PATH + "/" + fileName;
             String json = Util.file.get(jsonPath);
@@ -115,5 +117,35 @@ public class WiseSayingRepository {
         }
         // 없으면
         return null;
+    }
+
+    private String toJsonArray(List<WiseSaying> list) {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("[\n");
+
+        for (int i = 0; i < list.size(); i++) {
+            WiseSaying ws = list.get(i);
+
+            String json = Util.wiseSayingToJson.toJson(ws);
+            sb.append(json);
+
+            // 마지막 요소가 아니면 콤마 추가
+            if (i < list.size() - 1) {
+                sb.append(",\n");
+            }
+        }
+
+        sb.append("]");
+
+        return sb.toString();
+    }
+
+    public void buildDataFile() {
+        List<WiseSaying> list = showList(); // 모든 명언 조회
+
+        String json = toJsonArray(list);
+//        System.out.println("data.json에 담을 json 파일 내용: " + json);
+        Util.file.set("db/WiseSaying/data.json", json);
     }
 }

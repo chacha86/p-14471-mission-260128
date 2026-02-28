@@ -27,4 +27,8 @@ public class WiseSayingService {
     public WiseSaying findById(int id) {
         return wiseSayingRepository.findWiseSaying(id);
     }
+
+    public void build() {
+        wiseSayingRepository.buildDataFile();
+    }
 }
